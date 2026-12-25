@@ -31,6 +31,7 @@ El código es público; las fotos y los vídeos no. Los archivos de cada persona
 
 - La web guarda la biblioteca en el navegador (IndexedDB, en `web/src/db.ts`). No tiene servidor, cuentas ni estadísticas.
 - `web/vercel.json` impide que la página envíe datos a otros sitios. No relajes esa regla ni añadas nube, analíticas o servicios externos sin explicárselo a Juan y tener su permiso.
+- Vercel usa el plan gratuito y solo entrega la página. No guardes allí fotos ni vídeos (tampoco en Vercel Blob): ocupan espacio en el dispositivo de cada persona, no en la cuenta de Juan.
 - Prueba con imágenes inventadas. No abras, copies ni uses sus fotos personales como ejemplo, tampoco en capturas de pantalla.
 - `.gitignore` y `.githooks/pre-commit` impiden guardar fotos, vídeos y claves en Git. Si el aviso salta, retira el archivo; no lo saltes con `--no-verify`. En una copia nueva del proyecto, actívalo con `git config core.hooksPath .githooks`.
 - Las fotos pueden llevar dentro el lugar donde se hicieron. Antes de añadir una función para compartir, quita esa ubicación de la copia que se comparte.
@@ -51,8 +52,9 @@ Comprueba en el navegador cada cambio visible, en tamaño de ordenador y de móv
 
 - Explica qué hace cada paso la primera vez: un *commit* es una foto del código en un momento dado; un *push* la sube a GitHub.
 - Antes de cada commit, revisa los archivos preparados. Deja fuera los datos de la biblioteca, las rutas privadas, las credenciales y los paquetes generados.
-- Repositorio: `juancarlosvidal26-hash/ikona`. Es público: todo lo que se sube lo puede ver cualquiera, también los mensajes y las versiones antiguas. No escribas datos personales en ningún archivo. Pide permiso a Juan antes de subir cambios o publicar una versión.
-- En Vercel, la carpeta raíz del proyecto debe ser `web`.
+- Repositorio: `juancarlosvidal26-hash/ikona`. Es público: todo lo que se sube lo puede ver cualquiera, también los mensajes y las versiones antiguas. No escribas datos personales en ningún archivo. Si Juan dice «guarda y sube», eso es su permiso para ese cambio: comprueba, haz el *commit* y el *push*, y dile en una frase qué se subió. Sin esa petición, pregunta antes.
+- Cada *push* a `main` publica la web en Vercel (carpeta raíz: `web`).
+- En VS Code, la carpeta que se abre es la que contiene este archivo. Si aparece «Initialize Repository», está abierta otra carpeta: usa **File > Open Folder** y no pulses ese botón.
 
 ## Siguientes pasos
 
