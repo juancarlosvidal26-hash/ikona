@@ -1,0 +1,10 @@
+#!/bin/sh
+# Impide guardar en Git fotos, vídeos o claves, aunque se añadan a la fuerza.
+encontrados=$(git -c core.quotePath=false diff --cached --name-only --diff-filter=ACMR |
+  grep -iE '\.(jpe?g|jpe|jfif|png|gif|bmp|tiff?|webp|avif|jxl|heic|heif|dng|cr2|cr3|nef|arw|raf|orf|rw2|aae|mp4|mov|m4v|avi|wmv|mkv|webm|3gp|3g2|mpe?g|mts|m2ts|vob|mxf|flv)$|(^|/)\.env($|\.)|(^|/)(catalog-v1\.jsonl|settings\.json|locations\.json)$' |
+  grep -vxE 'assets/(FotoArchivo|FotoFinish|Ikona)\.png|web/public/icono-(192|512|movil)\.png|(.*/)?\.env\.example')
+if [ -n "$encontrados" ]; then
+  echo "ALTO: estos archivos pueden ser personales y no se han guardado en Git:"
+  echo "$encontrados"
+  exit 1
+fi

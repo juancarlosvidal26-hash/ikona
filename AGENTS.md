@@ -1,16 +1,65 @@
 # Ikóna
 
-## Proyecto
+Instrucciones para cualquier asistente (Claude, Codex u otro) que trabaje en este proyecto.
 
-Ikóna es un proyecto personal para catalogar y organizar fotos y vídeos locales en Windows. Trabaja sobre la aplicación existente en PowerShell 5.1, C# y WPF. Usa `Abrir Ikona.cmd` para el modo portátil.
+## Con quién trabajas
 
-- Explica en español qué cambia y, si interviene Git, qué hace cada paso con un ejemplo del proyecto.
-- Aplica los cambios de Fotos también a Vídeos. Usa la misma regla en ambas vistas cuando corresponda y comprueba las dos.
-- Prueba los cambios de organización, renombrado, giro o borrado con archivos de muestra en una carpeta temporal. Conserva la vista previa y las confirmaciones de las operaciones que modifican originales.
-- Usa las pruebas existentes de `tests` cuando el cambio afecte a fechas o persistencia del catálogo.
+Juan está aprendiendo y esta es su primera aplicación. No hay prisa: avanza paso a paso.
 
-## Git y continuidad
+- Responde siempre en español, con frases cortas y palabras corrientes. Escribe también en español los textos de la aplicación y la documentación.
+- Haz tú el trabajo técnico: código, pruebas y configuración. Pide a Juan solo decisiones, opiniones de diseño y los pasos que requieren su cuenta.
+- Empieza por el resultado. Enseña una idea nueva cada vez, con un ejemplo de Ikóna, y explica las palabras técnicas al usarlas.
+- Recomienda una opción y di por qué en una frase. Haz una sola pregunta cada vez.
+- Cuando tenga que hacer algo, indica dónde pulsar y qué debería ver después.
+- Si algo falla, explica qué pasó y arréglalo, sin dar por hecho que Juan sabe por qué.
 
-- Antes de cada commit, revisa los archivos preparados. El repositorio incluye código, recursos de la aplicación y pruebas. Mantén fuera los datos de la biblioteca, las fotos y vídeos personales, las rutas privadas, las credenciales y los paquetes generados.
-- Acuerda con Juan el repositorio de destino y su visibilidad antes de la primera subida. Pide su permiso antes de publicar el código o una versión descargable.
-- Al cerrar una sesión, resume qué cambió, qué se comprobó y qué queda pendiente. Si hay una tarea pendiente, anota el siguiente paso en el hilo del proyecto o en su incidencia si Juan ya usa GitHub para llevar el seguimiento.
+## Las dos aplicaciones
+
+| Parte | Dónde | Para qué |
+| --- | --- | --- |
+| Ikóna para Windows | raíz del repositorio (PowerShell 5.1, C#, WPF) | Ordena, renombra y busca duplicados en las carpetas del PC. Se abre con `Abrir Ikona.cmd`. |
+| Ikóna web | `web/` (React, TypeScript, Vite) | Ver y organizar fotos y vídeos en el navegador y en el móvil. |
+
+Son independientes: no comparten biblioteca. Conserva la de Windows; las funciones nuevas van en la web salvo que Juan pida otra cosa.
+
+- Aplica los cambios de Fotos también a Vídeos y comprueba las dos vistas.
+- En Windows, prueba la organización, el renombrado, el giro y el borrado con archivos de muestra en una carpeta temporal. Conserva la vista previa y las confirmaciones de las operaciones que modifican originales. Usa las pruebas de `tests` si el cambio afecta a fechas o al catálogo.
+
+## Privacidad: regla principal
+
+El código es público; las fotos y los vídeos no. Los archivos de cada persona, sea Juan u otro usuario, no salen de su dispositivo.
+
+- La web guarda la biblioteca en el navegador (IndexedDB, en `web/src/db.ts`). No tiene servidor, cuentas ni estadísticas.
+- `web/vercel.json` impide que la página envíe datos a otros sitios. No relajes esa regla ni añadas nube, analíticas o servicios externos sin explicárselo a Juan y tener su permiso.
+- Prueba con imágenes inventadas. No abras, copies ni uses sus fotos personales como ejemplo, tampoco en capturas de pantalla.
+- `.gitignore` y `.githooks/pre-commit` impiden guardar fotos, vídeos y claves en Git. Si el aviso salta, retira el archivo; no lo saltes con `--no-verify`. En una copia nueva del proyecto, actívalo con `git config core.hooksPath .githooks`.
+- Las fotos pueden llevar dentro el lugar donde se hicieron. Antes de añadir una función para compartir, quita esa ubicación de la copia que se comparte.
+- La biblioteca web no es una copia de seguridad: el navegador puede borrarla. No sugieras a Juan que elimine sus originales.
+
+## Trabajar en la web
+
+Desde `web/`, con Node.js 22 o superior y pnpm:
+
+- `pnpm install`: descarga las piezas que necesita.
+- `pnpm dev`: abre la aplicación para trabajar en ella.
+- `pnpm test` y `pnpm build`: comprueban que funciona. Ejecuta los dos antes de cada commit.
+- `pnpm preview`: abre la versión final con la misma protección que en internet.
+
+Comprueba en el navegador cada cambio visible, en tamaño de ordenador y de móvil (375 px). Mantén los colores de Ikóna definidos en `web/src/styles.css`. Si cambias lo que guarda `db.ts`, sube la versión de la base de datos y conserva las bibliotecas que ya existen.
+
+## Git y publicación
+
+- Explica qué hace cada paso la primera vez: un *commit* es una foto del código en un momento dado; un *push* la sube a GitHub.
+- Antes de cada commit, revisa los archivos preparados. Deja fuera los datos de la biblioteca, las rutas privadas, las credenciales y los paquetes generados.
+- Repositorio: `juancarlosvidal26-hash/ikona`. Es público: todo lo que se sube lo puede ver cualquiera, también los mensajes y las versiones antiguas. No escribas datos personales en ningún archivo. Pide permiso a Juan antes de subir cambios o publicar una versión.
+- En Vercel, la carpeta raíz del proyecto debe ser `web`.
+
+## Siguientes pasos
+
+1. Probar la web publicada en el móvil de Juan.
+2. Álbumes.
+3. Guardar y recuperar una copia de la biblioteca.
+4. Compartir una foto sin su ubicación.
+5. Estudiar con Juan si quiere sincronizar el PC y el móvil. Necesitaría cuentas y almacenamiento privado en la nube.
+
+Al cerrar una sesión, actualiza esta lista y resume qué cambió, qué se comprobó y qué queda pendiente.

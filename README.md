@@ -2,6 +2,8 @@
 
 Aplicación de escritorio para Windows para catalogar, organizar y renombrar fotos y vídeos en carpetas locales.
 
+La versión para navegador y móvil está en [`web/`](web/README.md). El resto de esta página trata de la aplicación de Windows.
+
 ## Apertura e identidad
 
 En el primer inicio, Ikóna propone la carpeta **Imágenes** de tu cuenta de Windows. En **Configuración** puedes cambiarla y añadir o quitar carpetas adicionales. Al guardar un cambio de carpetas, Ikóna actualiza automáticamente la biblioteca de fotos y vídeos.
