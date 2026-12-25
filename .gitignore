@@ -1,0 +1,21 @@
+# Datos locales de Ikóna
+/Datos/
+/settings.json
+/locations.json
+/catalog-v1.jsonl
+
+# Archivos generados por las compilaciones
+/dist/
+/outputs/
+
+# Configuración local del editor y archivos temporales
+/.vscode/
+Thumbs.db
+Desktop.ini
+*.tmp
+*.log
+
+# Configuración local con valores privados
+.env
+.env.*
+!.env.example

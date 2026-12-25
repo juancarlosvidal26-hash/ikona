@@ -1,0 +1,607 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:gallery="clr-namespace:FotoArchivo;assembly=GALLERY_ASSEMBLY"
+        Title="Ikóna" Height="760" Width="1180" MinHeight="580" MinWidth="900" Background="#12110F" FontFamily="Segoe UI">
+  <Window.Resources>
+    <SolidColorBrush x:Key="{x:Static SystemColors.WindowBrushKey}" Color="#191713"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.WindowTextBrushKey}" Color="#F7EFE3"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.ControlBrushKey}" Color="#202329"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.ControlTextBrushKey}" Color="#F7EFE3"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#31486F"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="#FFFFFF"/>
+    <ControlTemplate x:Key="DarkButtonTemplate" TargetType="Button">
+      <Border Name="Surface" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+              BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="5" Padding="{TemplateBinding Padding}">
+        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+      </Border>
+      <ControlTemplate.Triggers>
+        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="#40301E"/></Trigger>
+        <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Background" Value="#563B20"/></Trigger>
+        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="#F4C581"/></Trigger>
+        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value=".48"/></Trigger>
+      </ControlTemplate.Triggers>
+    </ControlTemplate>
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="#23262D"/>
+      <Setter Property="Foreground" Value="#F7EFE3"/>
+      <Setter Property="BorderBrush" Value="#434956"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Template" Value="{StaticResource DarkButtonTemplate}"/>
+    </Style>
+    <Style TargetType="TextBox">
+      <Setter Property="Background" Value="#191713"/>
+      <Setter Property="Foreground" Value="#F7EFE3"/>
+      <Setter Property="CaretBrush" Value="#F7EFE3"/>
+      <Setter Property="BorderBrush" Value="#434956"/>
+    </Style>
+    <Style x:Key="ScrollPage" TargetType="RepeatButton">
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="IsTabStop" Value="False"/>
+      <Setter Property="Template">
+        <Setter.Value><ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate></Setter.Value>
+      </Setter>
+    </Style>
+    <gallery:ScrollThumbViewport x:Key="ScrollThumbViewport"/>
+    <Style x:Key="IkonaScrollBar" TargetType="ScrollBar">
+      <Setter Property="Width" Value="17"/>
+      <Setter Property="MinWidth" Value="0"/>
+      <Setter Property="MinHeight" Value="0"/>
+      <Setter Property="Background" Value="#201C16"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Border Background="{TemplateBinding Background}" CornerRadius="5">
+              <Track x:Name="PART_Track" IsDirectionReversed="True">
+                <Track.ViewportSize>
+                  <MultiBinding Converter="{StaticResource ScrollThumbViewport}" Mode="OneWay">
+                    <Binding Path="ViewportSize" RelativeSource="{RelativeSource TemplatedParent}"/>
+                    <Binding Path="Maximum" RelativeSource="{RelativeSource TemplatedParent}"/>
+                    <Binding Path="Minimum" RelativeSource="{RelativeSource TemplatedParent}"/>
+                    <Binding Path="ActualHeight" RelativeSource="{RelativeSource TemplatedParent}"/>
+                    <Binding Path="Tag" RelativeSource="{RelativeSource TemplatedParent}"/>
+                  </MultiBinding>
+                </Track.ViewportSize>
+                <Track.DecreaseRepeatButton>
+                  <RepeatButton x:Name="PageBack" Style="{StaticResource ScrollPage}" Command="ScrollBar.PageUpCommand"/>
+                </Track.DecreaseRepeatButton>
+                <Track.Thumb>
+                  <Thumb>
+                    <Thumb.Template>
+                      <ControlTemplate TargetType="Thumb">
+                        <Border x:Name="Grip" Background="#C39354" CornerRadius="5" Margin="1"/>
+                        <ControlTemplate.Triggers>
+                          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Grip" Property="Background" Value="#E8A84F"/></Trigger>
+                          <Trigger Property="IsDragging" Value="True"><Setter TargetName="Grip" Property="Background" Value="#F4C581"/></Trigger>
+                        </ControlTemplate.Triggers>
+                      </ControlTemplate>
+                    </Thumb.Template>
+                  </Thumb>
+                </Track.Thumb>
+                <Track.IncreaseRepeatButton>
+                  <RepeatButton x:Name="PageForward" Style="{StaticResource ScrollPage}" Command="ScrollBar.PageDownCommand"/>
+                </Track.IncreaseRepeatButton>
+              </Track>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="Orientation" Value="Horizontal">
+                <Setter TargetName="PART_Track" Property="IsDirectionReversed" Value="False"/>
+                <Setter TargetName="PART_Track" Property="ViewportSize" Value="{Binding ViewportSize, RelativeSource={RelativeSource TemplatedParent}}"/>
+                <Setter TargetName="PageBack" Property="Command" Value="ScrollBar.PageLeftCommand"/>
+                <Setter TargetName="PageForward" Property="Command" Value="ScrollBar.PageRightCommand"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+      <Style.Triggers>
+        <Trigger Property="Orientation" Value="Horizontal">
+          <Setter Property="Width" Value="Auto"/>
+          <Setter Property="Height" Value="17"/>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+    <Style TargetType="ScrollBar" BasedOn="{StaticResource IkonaScrollBar}"/>
+    <Style TargetType="ListBox">
+      <Setter Property="Background" Value="#191713"/>
+      <Setter Property="Foreground" Value="#F7EFE3"/>
+      <Setter Property="BorderBrush" Value="#433A2E"/>
+    </Style>
+    <Style TargetType="CheckBox"><Setter Property="Foreground" Value="#F7EFE3"/></Style>
+    <Style TargetType="RadioButton"><Setter Property="Foreground" Value="#F7EFE3"/></Style>
+    <Style TargetType="ToolTip">
+      <Setter Property="Background" Value="#22252C"/>
+      <Setter Property="Foreground" Value="#F7EFE3"/>
+      <Setter Property="BorderBrush" Value="#434956"/>
+    </Style>
+    <Style TargetType="DataGrid">
+      <Setter Property="Background" Value="#191713"/>
+      <Setter Property="RowBackground" Value="#201C16"/>
+      <Setter Property="AlternatingRowBackground" Value="#1B1E24"/>
+      <Setter Property="Foreground" Value="#F7EFE3"/>
+      <Setter Property="BorderBrush" Value="#433A2E"/>
+      <Setter Property="HorizontalGridLinesBrush" Value="#433A2E"/>
+      <Setter Property="VerticalGridLinesBrush" Value="#433A2E"/>
+    </Style>
+    <Style TargetType="DataGridColumnHeader">
+      <Setter Property="Background" Value="#23262D"/>
+      <Setter Property="Foreground" Value="#F7EFE3"/>
+      <Setter Property="Padding" Value="6"/>
+    </Style>
+    <Style TargetType="ComboBox">
+      <Setter Property="Foreground" Value="#F7EFE3"/>
+      <Setter Property="Background" Value="#23262D"/>
+      <Setter Property="BorderBrush" Value="#434956"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ComboBox">
+            <Grid>
+              <ToggleButton IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                            Focusable="False" ClickMode="Press" Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                <ToggleButton.Template>
+                  <ControlTemplate TargetType="ToggleButton">
+                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="5">
+                      <TextBlock Text="&#x25BE;" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,9,0" Foreground="#BAAB99"/>
+                    </Border>
+                  </ControlTemplate>
+                </ToggleButton.Template>
+              </ToggleButton>
+              <TextBlock x:Name="SelectedLabel" Margin="9,0,25,0" IsHitTestVisible="False" VerticalAlignment="Center"
+                         Foreground="{TemplateBinding Foreground}" TextTrimming="CharacterEllipsis"
+                         Text="{Binding SelectedItem.Label, RelativeSource={RelativeSource TemplatedParent}}"/>
+              <Popup Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" Focusable="False" AllowsTransparency="True">
+                <Border Background="#1B1E24" BorderBrush="#434956" BorderThickness="1" MinWidth="{TemplateBinding ActualWidth}"
+                        MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                  <ScrollViewer CanContentScroll="True"><ItemsPresenter/></ScrollViewer>
+                </Border>
+              </Popup>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="DisplayMemberPath" Value="">
+                <Setter TargetName="SelectedLabel" Property="Text" Value="{Binding SelectedItem, RelativeSource={RelativeSource TemplatedParent}}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <GridLength x:Key="DetailNameWidth">100</GridLength>
+    <GridLength x:Key="DetailDateWidth">124</GridLength>
+    <GridLength x:Key="DetailFormatWidth">70</GridLength>
+    <GridLength x:Key="DetailSizeWidth">78</GridLength>
+    <GridLength x:Key="DetailLocationWidth">140</GridLength>
+    <Style x:Key="DetailCell" TargetType="TextBlock">
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+      <Setter Property="Margin" Value="10,0,6,0"/>
+      <Setter Property="FontSize" Value="12"/>
+    </Style>
+    <Style x:Key="PhotoButton" TargetType="Button">
+      <Setter Property="Template" Value="{DynamicResource DarkButtonTemplate}"/>
+      <Setter Property="Background" Value="#191713"/>
+      <Setter Property="BorderBrush" Value="#433A2E"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style x:Key="TileFrame" TargetType="Border">
+      <Setter Property="Background" Value="#191713"/>
+      <Setter Property="BorderBrush" Value="#433A2E"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+          <Setter Property="Background" Value="#352B20"/>
+          <Setter Property="BorderBrush" Value="#E8A84F"/>
+        </Trigger>
+        <DataTrigger Binding="{Binding IsMarked}" Value="True"><Setter Property="BorderBrush" Value="#E8A84F"/></DataTrigger>
+      </Style.Triggers>
+    </Style>
+    <Style x:Key="MarkFile" TargetType="CheckBox">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="HorizontalAlignment" Value="Center"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="ToolTip" Value="Marcar para acciones en grupo"/>
+    </Style>
+    <Style x:Key="SortButton" TargetType="Button">
+      <Setter Property="Template" Value="{DynamicResource DarkButtonTemplate}"/>
+      <Setter Property="Background" Value="#211D17"/>
+      <Setter Property="Foreground" Value="#D2C4B3"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="HorizontalContentAlignment" Value="Left"/>
+      <Setter Property="Padding" Value="10,8,2,8"/>
+    </Style>
+    <Style x:Key="ViewChoice" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="#DCE1E9"/>
+      <Setter Property="Background" Value="#100E0C"/>
+      <Setter Property="Padding" Value="10,6"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border Name="Surface" Background="{TemplateBinding Background}" CornerRadius="5" Padding="{TemplateBinding Padding}">
+              <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="#352B20"/></Trigger>
+              <Trigger Property="IsChecked" Value="True"><Setter TargetName="Surface" Property="Background" Value="#E8A84F"/><Setter Property="Foreground" Value="White"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="MediaIcon" TargetType="ListBoxItem">
+      <Setter Property="Height" Value="34"/>
+      <Setter Property="Margin" Value="0,0,4,0"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Foreground" Value="#D2C4B3"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListBoxItem">
+            <Border x:Name="Surface" Background="#201C16" BorderBrush="#433A2E" BorderThickness="1" CornerRadius="6" Padding="9,0">
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Path Data="{TemplateBinding Tag}" Width="16" Height="16" Stretch="Uniform" Stroke="{TemplateBinding Foreground}"
+                      StrokeThickness="1.5" StrokeLineJoin="Round" Margin="0,0,6,0"/>
+                <ContentPresenter VerticalAlignment="Center"/>
+              </StackPanel>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="#352B20"/></Trigger>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="Surface" Property="Background" Value="#46331D"/>
+                <Setter TargetName="Surface" Property="BorderBrush" Value="#E8A84F"/>
+                <Setter Property="Foreground" Value="#F4C581"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="#F7EFE3"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <DataTemplate x:Key="MonthHeading">
+      <TextBlock Text="{Binding Heading}" FontFamily="Georgia" FontSize="21" Foreground="#F4C581" Padding="12,13,10,8"/>
+    </DataTemplate>
+    <DataTemplate x:Key="PhotoDetails">
+      <Grid Height="35">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="32"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <Border BorderBrush="#433A2E" BorderThickness="0,0,0,1">
+          <CheckBox Style="{StaticResource MarkFile}" Tag="{Binding Photo}" IsChecked="{Binding Photo.IsMarked, Mode=OneWay}"
+                    AutomationProperties.Name="{Binding Photo.Name, StringFormat='Marcar {0}'}"/>
+        </Border>
+        <Button Grid.Column="1" Tag="{Binding Photo}" AutomationProperties.Name="{Binding Photo.Name}" Style="{StaticResource PhotoButton}" BorderThickness="0,0,0,1" Padding="0">
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="{DynamicResource DetailNameWidth}"/><ColumnDefinition Width="{DynamicResource DetailDateWidth}"/><ColumnDefinition Width="{DynamicResource DetailFormatWidth}"/><ColumnDefinition Width="{DynamicResource DetailSizeWidth}"/><ColumnDefinition Width="{DynamicResource DetailLocationWidth}"/></Grid.ColumnDefinitions>
+            <TextBlock Style="{StaticResource DetailCell}" Text="{Binding Photo.Name}" ToolTip="{Binding Photo.Name}"/>
+            <TextBlock Style="{StaticResource DetailCell}" Grid.Column="1" Text="{Binding Photo.DateTaken, StringFormat=dd/MM/yyyy HH:mm}"/>
+            <TextBlock Style="{StaticResource DetailCell}" Grid.Column="2" Text="{Binding Photo.DetailFormat}"/>
+            <TextBlock Style="{StaticResource DetailCell}" Grid.Column="3" Text="{Binding Photo.DetailSize}" ToolTip="{Binding Photo.Size, StringFormat={}{0:N0} bytes}"/>
+            <TextBlock Style="{StaticResource DetailCell}" Grid.Column="4" Text="{Binding Photo.DetailLocation}" ToolTip="{Binding Photo.DetailLocation}"/>
+          </Grid>
+        </Button>
+      </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="PhotoTiles">
+      <ItemsControl ItemsSource="{Binding Tiles}">
+        <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Border Style="{StaticResource TileFrame}" Width="184" Height="158" Margin="4,3,4,5" CornerRadius="3">
+              <Grid>
+                <Button Tag="{Binding}" AutomationProperties.Name="{Binding Name}" Style="{StaticResource PhotoButton}" BorderThickness="0" Background="Transparent" Padding="4" ToolTip="{Binding Path}">
+                  <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                      <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                      </Border>
+                    </ControlTemplate>
+                  </Button.Template>
+                  <DockPanel>
+                <TextBlock DockPanel.Dock="Bottom" Margin="3,5,3,0" Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+                <Border Background="#14120F" ClipToBounds="True">
+                  <Grid>
+                    <Image Stretch="Uniform" gallery:Thumbnail.Photo="{Binding}">
+                      <Image.LayoutTransform><RotateTransform Angle="{Binding Rotation, FallbackValue=0}"/></Image.LayoutTransform>
+                    </Image>
+                    <Border Background="#B3182230" CornerRadius="16" Width="32" Height="32" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False">
+                      <Border.Style>
+                        <Style TargetType="Border">
+                          <Setter Property="Visibility" Value="Collapsed"/>
+                          <Style.Triggers><DataTrigger Binding="{Binding IsVideo}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers>
+                        </Style>
+                      </Border.Style>
+                      <TextBlock Text="&#xE768;" FontFamily="Segoe MDL2 Assets" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                  </Grid>
+                </Border>
+                  </DockPanel>
+                </Button>
+                <Border Background="#191713" BorderBrush="#404651" BorderThickness="1" CornerRadius="3" Width="24" Height="24"
+                        HorizontalAlignment="Left" VerticalAlignment="Top" Margin="9,9,0,0">
+                  <CheckBox Style="{StaticResource MarkFile}" Tag="{Binding}" IsChecked="{Binding IsMarked, Mode=OneWay}"
+                            AutomationProperties.Name="{Binding Name, StringFormat='Marcar {0}'}"/>
+                </Border>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </DataTemplate>
+    <gallery:GalleryTemplates x:Key="TimelineTemplates" Heading="{StaticResource MonthHeading}" Details="{StaticResource PhotoDetails}" Icons="{StaticResource PhotoTiles}"/>
+  </Window.Resources>
+  <Grid Margin="20">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <DockPanel Grid.Row="0" Margin="0,0,0,18">
+      <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+        <Image Name="AppLogo" Width="52" Height="52" Stretch="Uniform" Margin="0,0,14,0"/>
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock Text="Ikóna" FontFamily="Georgia" FontSize="34" Foreground="#F7EFE3"/>
+
+          <TextBlock Name="RootPath" MaxWidth="365" TextTrimming="CharacterEllipsis" FontSize="11" Foreground="#F4C581" Margin="0,3,0,0"/>
+        </StackPanel>
+      </StackPanel>
+      <Button Name="ChooseFolder" DockPanel.Dock="Right" Width="52" Height="52" Background="#32271A" Foreground="#F4C581" BorderThickness="1" Cursor="Hand" ToolTip="Configuración" AutomationProperties.Name="Configuración">
+        <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Button>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0">
+        <Button Name="RefreshLibrary" Content="Actualizar biblioteca" Padding="12,7" Margin="0,0,8,0"/>
+        <Button Name="OpenDuplicates" Content="Buscar duplicados" Padding="10,7" Margin="0,0,8,0"/>
+        <Button Name="ToggleDetails" Content="Ocultar detalles" Padding="10,7"
+                      ToolTip="Mostrar u ocultar el panel de detalles"/>
+      </StackPanel>
+
+    </DockPanel>
+    <Border Grid.Row="1" Background="#191713" BorderBrush="#433A2E" BorderThickness="1" CornerRadius="10" Padding="12" Margin="0,0,0,14">
+      <DockPanel>
+        <ListBox Name="MediaChoice" AutomationProperties.Name="Fotos o vídeos" DockPanel.Dock="Left" SelectedIndex="0" BorderThickness="0" Background="Transparent" Margin="0,0,12,0"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Disabled">
+          <ListBox.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ListBox.ItemsPanel>
+          <ListBoxItem AutomationProperties.Name="Fotos" ToolTip="Mostrar fotos" Style="{StaticResource MediaIcon}" Content="Fotos"><ListBoxItem.Tag><PathGeometry Figures="M1,1 H17 V15 H1 Z M2,12 L7,7 L11,11 L14,8 L17,11 M12,4 H14"/></ListBoxItem.Tag></ListBoxItem>
+          <ListBoxItem AutomationProperties.Name="Vídeos" ToolTip="Mostrar vídeos" Style="{StaticResource MediaIcon}" Content="Vídeos"><ListBoxItem.Tag><PathGeometry Figures="M1,1 H17 V15 H1 Z M7,4 L13,8 L7,12 Z"/></ListBoxItem.Tag></ListBoxItem>
+        </ListBox>
+        <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" Margin="0,0,12,0">
+          <RadioButton Name="ViewDetails" GroupName="GalleryView" Style="{StaticResource ViewChoice}" Content="Detalle"/>
+          <RadioButton Name="ViewIcons" GroupName="GalleryView" Style="{StaticResource ViewChoice}" Content="Galería" IsChecked="True" Margin="4,0,0,0"/>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" Margin="0,0,12,0">
+          <TextBlock Text="Mes y año" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="#D2C4B3"/>
+          <ComboBox Name="JumpMonth" AutomationProperties.Name="Filtrar por mes y año" SelectedValuePath="Key" Width="123" Height="34" IsTextSearchEnabled="False" DisplayMemberPath="Label" MaxDropDownHeight="360" ToolTip="Elige un mes y año. La opción en blanco muestra toda la galería.">
+            <ComboBox.ItemContainerStyle><Style TargetType="ComboBoxItem"><Setter Property="MinHeight" Value="25"/></Style></ComboBox.ItemContainerStyle>
+            <ComboBox.ItemsPanel><ItemsPanelTemplate><VirtualizingStackPanel/></ItemsPanelTemplate></ComboBox.ItemsPanel>
+          </ComboBox>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" Margin="0,0,10,0">
+          <TextBlock Text="Ubicación" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="#D2C4B3"/>
+          <ComboBox Name="FilterPlace" AutomationProperties.Name="Filtrar por ubicación"
+                    Width="112" Height="34" IsTextSearchEnabled="False" MaxDropDownHeight="360"
+                    ToolTip="Elige una ubicación guardada. En blanco se muestran todas.">
+            <ComboBox.ItemContainerStyle><Style TargetType="ComboBoxItem"><Setter Property="MinHeight" Value="25"/></Style></ComboBox.ItemContainerStyle>
+          </ComboBox>
+        </StackPanel>
+        <Grid Width="135" HorizontalAlignment="Right">
+          <TextBox Name="SearchBox" Height="34" MinWidth="100" VerticalContentAlignment="Center" Padding="27,0,28,0" BorderBrush="#424853" AutomationProperties.Name="Buscar en la biblioteca" ToolTip="Buscar por nombre, cámara o lugar"/>
+          <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" Foreground="#BAAB99" Margin="9,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+          <TextBlock Text="Buscar archivos" Foreground="#BAAB99" Margin="28,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False">
+            <TextBlock.Style>
+              <Style TargetType="TextBlock">
+                <Setter Property="Visibility" Value="Collapsed"/>
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding Text, ElementName=SearchBox}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+                  <DataTrigger Binding="{Binding IsKeyboardFocused, ElementName=SearchBox}" Value="True"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </TextBlock.Style>
+          </TextBlock>
+          <Button Name="ClearSearch" Template="{DynamicResource DarkButtonTemplate}" Content="×" FontSize="18" Width="24" Height="24" Margin="0,0,4,0"
+                  HorizontalAlignment="Right" VerticalAlignment="Center" Background="Transparent" BorderThickness="0"
+                  Padding="0" Foreground="#D2C4B3" AutomationProperties.Name="Borrar búsqueda" ToolTip="Borrar búsqueda">
+            <Button.Style>
+              <Style TargetType="Button">
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding Text, ElementName=SearchBox}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </Button.Style>
+          </Button>
+        </Grid>
+      </DockPanel>
+    </Border>
+    <Grid Grid.Row="2">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*" MinWidth="300"/><ColumnDefinition Width="14"/><ColumnDefinition Name="InspectorColumn" Width="265" MinWidth="225"/><ColumnDefinition Width="76"/></Grid.ColumnDefinitions>
+      <Grid Grid.Column="0">
+        <DockPanel>
+          <Border Name="MarkedToolbar" DockPanel.Dock="Top" Visibility="Collapsed" Background="#372A19" Padding="8,5" Margin="0,0,0,4">
+            <DockPanel>
+              <Button Name="RecycleMarked" Content="Eliminar marcados" DockPanel.Dock="Right" Padding="9,4" Margin="6,0,0,0"/>
+              <Button Name="RotateMarked" Content="Girar marcadas 90°" DockPanel.Dock="Right" Padding="9,4" Margin="6,0,0,0"/>
+              <Button Name="ClearMarks" Content="Desmarcar todo" DockPanel.Dock="Right" Padding="9,4"/>
+              <TextBlock Name="MarkedCount" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="#F2CD95"/>
+            </DockPanel>
+          </Border>
+          <Grid Name="DetailHeaderViewport" DockPanel.Dock="Top" Margin="1,0,18,0" ClipToBounds="True">
+            <Grid Name="DetailColumns" HorizontalAlignment="Left" Margin="32,0,0,0">
+              <Grid.RenderTransform><TranslateTransform/></Grid.RenderTransform>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="{DynamicResource DetailNameWidth}"/><ColumnDefinition Width="{DynamicResource DetailDateWidth}"/><ColumnDefinition Width="{DynamicResource DetailFormatWidth}"/><ColumnDefinition Width="{DynamicResource DetailSizeWidth}"/><ColumnDefinition Width="{DynamicResource DetailLocationWidth}"/></Grid.ColumnDefinitions>
+              <Button Content="Nombre" Tag="Name" Style="{StaticResource SortButton}"/>
+              <Button Grid.Column="1" Content="Fecha de creación" Tag="DateTaken" Style="{StaticResource SortButton}"/>
+              <Button Grid.Column="2" Content="Formato" Tag="Format" Style="{StaticResource SortButton}"/>
+              <Button Grid.Column="3" Content="Tamaño" Tag="Size" Style="{StaticResource SortButton}"/>
+              <Button Name="LocationColumn" Grid.Column="4" Content="Ubicación" Tag="Location" Style="{StaticResource SortButton}"/>
+            </Grid>
+          </Grid>
+          <ListBox Name="PhotoTimeline" AutomationProperties.Name="Cronología de fotos y vídeos" Background="#191713" BorderBrush="#433A2E" BorderThickness="1"
+                   ItemTemplateSelector="{StaticResource TimelineTemplates}" ScrollViewer.CanContentScroll="True"
+                   ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Visible"
+                   VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
+                   VirtualizingPanel.ScrollUnit="Item" VirtualizingPanel.CacheLength="0">
+            <ListBox.Resources>
+              <Style TargetType="ScrollBar" BasedOn="{StaticResource IkonaScrollBar}">
+                <Setter Property="Tag"><Setter.Value><sys:Double>1.4</sys:Double></Setter.Value></Setter>
+              </Style>
+            </ListBox.Resources>
+            <ListBox.ItemContainerStyle>
+              <Style TargetType="ListBoxItem">
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                <Setter Property="Template">
+                  <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                      <Border Background="Transparent">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+                      </Border>
+                    </ControlTemplate>
+                  </Setter.Value>
+                </Setter>
+              </Style>
+            </ListBox.ItemContainerStyle>
+          </ListBox>
+        </DockPanel>
+        <Border Name="WelcomePanel" Background="#211D17" BorderBrush="#433A2E" BorderThickness="1" CornerRadius="10">
+          <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="390" Margin="30">
+            <Image Name="WelcomeLogo" Width="82" Height="82" Stretch="Uniform" HorizontalAlignment="Center" Margin="0,0,0,18"/>
+            <TextBlock Text="Empieza con tu biblioteca" FontSize="21" FontWeight="SemiBold" Foreground="#F7EFE3" TextAlignment="Center"/>
+            <TextBlock Text="Pulsa Actualizar biblioteca para incorporar tus archivos. Puedes elegir las carpetas en Configuración." FontSize="13" Foreground="#BAAB99" TextWrapping="Wrap" TextAlignment="Center" Margin="0,8,0,0"/>
+          </StackPanel>
+        </Border>
+        <TextBlock Name="EmptySearch" Text="No hay archivos que coincidan con la vista actual." Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#D2C4B3" IsHitTestVisible="False"/>
+      </Grid>
+      <GridSplitter Name="GallerySplitter" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                    ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" Cursor="SizeWE" Background="Transparent"
+                    AutomationProperties.Name="Ajustar el ancho de la galería y los detalles" ToolTip="Arrastra para ajustar el ancho">
+        <GridSplitter.Template>
+          <ControlTemplate TargetType="GridSplitter">
+            <Border Background="{TemplateBinding Background}">
+              <Border Name="Grip" Width="3" Height="42" Background="#404651" CornerRadius="1.5" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Grip" Property="Background" Value="#E8A84F"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Grip" Property="Background" Value="#E8A84F"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </GridSplitter.Template>
+      </GridSplitter>
+      <Border Grid.Column="3" Margin="9,0,0,0" Padding="4,10,4,4" Background="#201C16"
+              BorderBrush="#433A2E" BorderThickness="1" CornerRadius="8">
+        <DockPanel>
+          <TextBlock DockPanel.Dock="Top" Text="Años" Foreground="#BAAB99" HorizontalAlignment="Center" Margin="0,0,0,7"/>
+          <ListBox Name="JumpYear" VirtualizingPanel.ScrollUnit="Pixel" VirtualizingPanel.VirtualizationMode="Recycling" ScrollViewer.CanContentScroll="True" AutomationProperties.Name="Saltar a un año" Background="Transparent" BorderThickness="0"
+                   ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto">
+            <ListBox.Resources>
+              <Style TargetType="ScrollBar" BasedOn="{StaticResource IkonaScrollBar}">
+                <Setter Property="Tag"><Setter.Value><sys:Double>0.4</sys:Double></Setter.Value></Setter>
+              </Style>
+            </ListBox.Resources>
+            <ListBox.ItemContainerStyle>
+              <Style TargetType="ListBoxItem">
+                <Setter Property="Foreground" Value="#C9BAA8"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Template">
+                  <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                      <Border Name="YearSurface" Background="Transparent" BorderBrush="Transparent" BorderThickness="2,0,0,0"
+                              Padding="0,7" Margin="0,1" CornerRadius="4">
+                        <TextBlock Text="{Binding Year}" Foreground="{TemplateBinding Foreground}" HorizontalAlignment="Center"
+                                   AutomationProperties.Name="{Binding Year}"/>
+                      </Border>
+                      <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="YearSurface" Property="Background" Value="#352B20"/></Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                          <Setter TargetName="YearSurface" Property="BorderBrush" Value="#F4C581"/>
+                          <Setter TargetName="YearSurface" Property="Background" Value="#46331D"/>
+                          <Setter Property="Foreground" Value="#F7EFE3"/>
+                        </Trigger>
+                      </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                  </Setter.Value>
+                </Setter>
+              </Style>
+            </ListBox.ItemContainerStyle>
+          </ListBox>
+        </DockPanel>
+      </Border>
+      <Border Name="InspectorPanel" Grid.Column="2" Background="#191713" BorderBrush="#433A2E" BorderThickness="1" CornerRadius="10" Padding="16">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel>
+            <TextBlock Text="Detalles" FontFamily="Georgia" FontSize="19" Foreground="#BAAB99" Margin="0,0,0,12"/>
+            <WrapPanel Name="SelectedActions" Visibility="Collapsed" Margin="0,0,0,6">
+              <Button Name="OpenLarge" Content="Ver en grande" Padding="6,4" Margin="0,0,5,5"/>
+              <Button Name="RevealFile" Content="Abrir carpeta" ToolTip="Mostrar el archivo seleccionado en el Explorador" Padding="6,4" Margin="0,0,5,5"/>
+              <Button Name="DeleteFile" Content="Eliminar" ToolTip="Enviar el archivo seleccionado a la Papelera" Padding="6,4" Margin="0,0,5,5"/>
+              <Button Name="RotatePhoto" Content="Girar 90°" ToolTip="Girar hacia la derecha según la opción de Configuración" Padding="6,4" Margin="0,0,0,5"/>
+            </WrapPanel>
+            <Border Height="220" Background="#100E0C" CornerRadius="7" ClipToBounds="True">
+              <Grid Name="VideoSurface">
+                <Image Name="Preview" Stretch="Uniform" gallery:Thumbnail.Photo="{Binding}">
+                  <Image.LayoutTransform><RotateTransform Angle="{Binding Rotation, FallbackValue=0}"/></Image.LayoutTransform>
+                </Image>
+                <MediaElement Name="VideoPreview" LoadedBehavior="Manual" UnloadedBehavior="Close" Stretch="Uniform" Visibility="Collapsed"
+                              DataContext="{Binding DataContext, ElementName=Preview}">
+                  <MediaElement.LayoutTransform>
+                    <TransformGroup>
+                      <RotateTransform/>
+                      <RotateTransform Angle="{Binding Rotation, FallbackValue=0}"/>
+                    </TransformGroup>
+                  </MediaElement.LayoutTransform>
+                </MediaElement>
+                <Button Name="PlayVideo" Content="&#xE768;" Visibility="Collapsed"
+                        HorizontalAlignment="Center" VerticalAlignment="Center" Width="54" Height="54"
+                        FontFamily="Segoe MDL2 Assets" FontSize="20" Foreground="White" Cursor="Hand"
+                        AutomationProperties.Name="Reproducir vídeo" ToolTip="Reproducir vídeo">
+                  <Button.Style>
+                    <Style TargetType="Button">
+                      <Setter Property="Template">
+                        <Setter.Value>
+                          <ControlTemplate TargetType="Button">
+                            <Border Name="Surface" Background="#CC182230" BorderBrush="White" BorderThickness="1" CornerRadius="27">
+                              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="#E8A84F"/></Trigger>
+                              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value=".5"/></Trigger>
+                            </ControlTemplate.Triggers>
+                          </ControlTemplate>
+                        </Setter.Value>
+                      </Setter>
+                      <Style.Triggers>
+                        <MultiDataTrigger>
+                          <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="Playing"/>
+                            <Condition Binding="{Binding IsMouseOver, ElementName=VideoSurface}" Value="False"/>
+                          </MultiDataTrigger.Conditions>
+                          <Setter Property="Opacity" Value="0"/>
+                        </MultiDataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </Button.Style>
+                </Button>
+              </Grid>
+            </Border>
+            <TextBlock Name="VideoStatus" Visibility="Collapsed" TextWrapping="Wrap" Foreground="#D2C4B3" Margin="0,4,0,0"/>
+            <TextBlock Name="DetailName" Text="Selecciona un archivo para ver sus datos" FontSize="15" FontWeight="SemiBold" Foreground="#F7EFE3" TextWrapping="Wrap" Margin="0,14,0,12"/>
+            <TextBlock Name="DetailLocation" Visibility="Collapsed" Foreground="#F7EFE3" TextWrapping="Wrap" Margin="0,0,0,4"/>
+            <Button Name="FindPlace" Content="Consultar localidad" Visibility="Collapsed" HorizontalAlignment="Left" Padding="8,4" Margin="0,8,0,0"
+                    ToolTip="Consulta el nombre del lugar usando las coordenadas GPS redondeadas"/>
+            <Button Name="OpenPlaceMap" Visibility="Collapsed" HorizontalAlignment="Left" Padding="8,4" Margin="0,6,0,0"
+                    AutomationProperties.Name="Abrir en Google Maps" ToolTip="Abre el punto GPS exacto en el navegador">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE707;" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                <TextBlock Text="Abrir en Google Maps"/>
+              </StackPanel>
+            </Button>
+            <TextBlock Name="PlaceStatus" Visibility="Collapsed" Foreground="#D2C4B3" TextWrapping="Wrap" Margin="0,4,0,0"/>
+            <TextBlock Name="PlaceAttribution" Visibility="Collapsed" Text="© OpenStreetMap contributors" Foreground="#BAAB99" FontSize="10" Margin="0,4,0,0"/>
+            <TextBlock Name="DetailText" FontSize="12" Foreground="#D2C4B3" TextWrapping="Wrap" LineHeight="23"/>
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+    </Grid>
+    <StackPanel Grid.Row="3" Margin="2,12,0,0">
+      <Grid Name="UpdateProgressPanel" Visibility="Collapsed" Margin="0,0,0,5">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="180"/><ColumnDefinition Width="55"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <ProgressBar Name="UpdateProgress" Height="7" Minimum="0" Maximum="100" Foreground="#E8A84F" AutomationProperties.Name="Progreso de actualización"/>
+        <TextBlock Name="UpdatePercent" Grid.Column="1" Text="0 %" FontWeight="SemiBold" Foreground="#F4C581" Margin="8,0,0,0"/>
+        <TextBlock Name="UpdateStage" Grid.Column="2" Foreground="#D2C4B3" TextTrimming="CharacterEllipsis"/>
+      </Grid>
+      <TextBlock Name="Status" Text="Elige una carpeta para empezar." Foreground="#BAAB99" FontSize="12" TextTrimming="CharacterEllipsis"/>
+    </StackPanel>
+  </Grid>
+</Window>
